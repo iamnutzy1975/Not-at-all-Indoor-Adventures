@@ -1,5 +1,28 @@
 <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <defs><clipPath id="logo-above-water"><rect x="0" y="0" width="48" height="35.2"/></clipPath></defs>
   <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/>
-  <path d="M7 31 L17 18 L23 25 L29 15 L41 31 Z" fill="currentColor" opacity=".35"/>
-  <path d="M11 33c5-5 13-6 20-2 2-2 4-3 6-3-1 2-1 4 0 6-2 0-4-1-6-3-7 4-15 3-20 2z" fill="currentColor"/>
+  {#- Mountains with snow caps -#}
+  <path d="M6 34 L14 19 L20 25.5 L29 12.5 L42 34 Z" fill="currentColor" opacity=".35"/>
+  <path d="M14 19 L11.9 22.6 L13.2 21.9 L14.3 23 L15.8 21.8 L17.3 22.6 Z M29 12.5 L26.2 17 L27.8 16.2 L29.1 17.6 L30.5 16.1 L31.7 16.9 Z" fill="#f3f5f2"/>
+  {#- Fishing line -#}
+  <path d="M19.2 3.2 V15.6" fill="none" stroke="currentColor" stroke-width=".9"/>
+  {#- Fish leaping out of the water, tail still in it -#}
+  <g clip-path="url(#logo-above-water)">
+    <g transform="translate(19.2 18) rotate(62)">
+      <path d="M0 0 C2.6 -3.8 9 -5.6 15.5 -2.4 L21.5 -5.4 L19.6 -.2 L21.6 4.6 L15.4 1.6 C9.5 4.8 3.4 3.6 .9 1.1 Z" fill="currentColor" stroke="#121619" stroke-width=".7" stroke-linejoin="round"/>
+      <circle cx="3.4" cy="-1.2" r=".85" fill="#121619"/>
+      <path d="M6.4 -2.9 q1.1 2 0 4" fill="none" stroke="#121619" stroke-width=".6"/>
+      <path d="M10.5 -4.4 l2.2 -2.6 l1.4 2.4" fill="currentColor" stroke="#121619" stroke-width=".5" stroke-linejoin="round"/>
+    </g>
+  </g>
+  {#- Hook through the lip -#}
+  <path d="M19.2 15.6 V18.6 a1.6 1.6 0 0 1 -3.2 0 l.9 -.8" fill="none" stroke="#121619" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19.2 15.6 V18.6 a1.6 1.6 0 0 1 -3.2 0 l.9 -.8" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  {#- Water and splash -#}
+  <path d="M5.5 35.2 q2.5 -1.6 5 0 t5 0 t5 0 t5 0 t5 0 t5 0 t5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M8.5 39.4 q3 -1.2 6 0 t6 0 t6 0 t6 0 t6 0" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
+  <path d="M25.6 32.6 q-1.6 -1.4 -1.8 -3.4 M33.6 32.6 q1.6 -1.4 1.8 -3.4" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>
+  <circle cx="23.2" cy="27.6" r=".7" fill="currentColor"/>
+  <circle cx="36.4" cy="27.4" r=".7" fill="currentColor"/>
+  <circle cx="38.4" cy="30.4" r=".55" fill="currentColor"/>
 </svg>

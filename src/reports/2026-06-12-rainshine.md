@@ -11,7 +11,6 @@ catches:
   - { species: "Brook Trout", count: 6 }
   - { species: "Northern Pike", count: 1 }
 photos:
-  - { file: "f6dd8f3a-e11f-421f-b971-694c7af0e48f", alt: "Angler holding a large northern pike in front of forested cliffs" }
   - { file: "northern-pike-nipigon-fishing-tour-2618", alt: "Northern pike caught near Nipigon" }
 ---
 Talk about unsettled weather! Today brought a mix of heavy downpours and sunshine every 1.5 hours. Water temps sat at a cold 46°F, but perseverance paid off.

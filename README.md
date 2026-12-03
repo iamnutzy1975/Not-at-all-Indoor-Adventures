@@ -1,4 +1,4 @@
-# Not At All Indoor Adventures
+# Not At All Indoors
 
 Website for Captain Gord Nuttall's guided fishing trips and boat tours in three locations: Edmonton (AB), Nipigon (ON) and Invermere (BC). One guide, one boat, one location at a time. Built with [Eleventy](https://www.11ty.dev/) and hosted on Cloudflare Pages, with one Pages Function for live availability from Google Calendar.
 

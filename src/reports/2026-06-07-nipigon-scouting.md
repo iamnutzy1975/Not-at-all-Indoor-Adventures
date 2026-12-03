@@ -8,7 +8,6 @@ waterTemp: "41–51°F"
 clarity: "Very clear, 6–12 ft"
 bait: "Spoon"
 photos:
-  - { file: "816c27cd-ed33-4586-8fea-4e406dfb5179", alt: "Aerial view of the Lund boat OFFline fishing on the Nipigon River" }
   - { file: "nipigon-fishing-boat-aerial-lake-2545", alt: "Aerial view of a fishing boat on a Nipigon lake" }
   - { file: "nipigon-fishing-guide-navigation-2526", alt: "Guide navigating the boat near Nipigon" }
   - { file: "nipigon-fishing-boat-lake-adventure-2576", alt: "Fishing boat on the water near Nipigon" }

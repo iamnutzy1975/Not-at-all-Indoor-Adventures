@@ -11,7 +11,6 @@ air: "60°F, light winds"
 catches:
   - { species: "Lake Trout", count: 6 }
 photos:
-  - { file: "ccded33d-9cc2-44d8-b752-2cd5beeecb7e", alt: "Father and son on a dock holding two lake trout" }
   - { file: "nipigon-lake-trout-fishing-success-2627", alt: "Lake trout catch on Lake Superior" }
   - { file: "nipigon-fishing-trip-success-2520", alt: "Happy anglers after a Nipigon fishing trip" }
   - { file: "nipigon-fishing-boat-adventure-2516", alt: "Fishing boat on Lake Superior" }
