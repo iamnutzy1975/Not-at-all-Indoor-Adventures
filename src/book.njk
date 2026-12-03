@@ -1,0 +1,100 @@
+---
+title: Book a Trip
+eyebrow: Book
+heading: Request your trip
+lead: Choose a location, trip, date and time slot. Your request opens in your email app; I'll confirm personally and send deposit details.
+description: "Request a guided fishing trip or cruise with Captain Gord Nuttall in Edmonton, Nipigon or Invermere. $100/hr for one angler, 4-hour minimum, $100 per extra guest."
+wide: true
+hideCta: true
+---
+<div class="book-layout">
+  <form id="booking-form" class="booking-form" data-to="{{ site.email }}" novalidate>
+    <p class="avail-status" role="status"></p>
+
+    <fieldset class="loc-choice">
+      <legend>Location</legend>
+      {%- for l in locations %}
+      <label data-loc="{{ l.id }}">
+        <input type="radio" name="location" value="{{ l.id }}"{% if loop.first %} checked{% endif %}>
+        <span><span class="loc-dot" aria-hidden="true"></span><strong>{{ l.name }}, {{ l.regionCode }}</strong>
+        <small>{{ l.season.start | seasonDate }} – {{ l.season.end | seasonDate }}</small></span>
+      </label>
+      {%- endfor %}
+    </fieldset>
+
+    <div class="form-row">
+      <label>Trip
+        <select name="trip" required>
+          {%- for t in trips %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <fieldset class="duration-choice">
+        <legend>Length</legend>
+        {%- for d in booking.durations %}
+        <label><input type="radio" name="duration" value="{{ d.id }}"{% if loop.first %} checked{% endif %}> {{ d.label }} <small>({{ d.hours }} hrs)</small></label>
+        {%- endfor %}
+      </fieldset>
+    </div>
+
+    <div class="form-row">
+      <label>Date
+        <select name="date" required></select>
+      </label>
+      <label>Time
+        <select name="slot" required></select>
+      </label>
+      <label>Guests
+        <select name="guests" required>
+          {%- for g in range(1, 4) %}<option value="{{ g }}">{{ g }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+
+    <div class="price-box">
+      <span>Your price</span>
+      <strong class="price-total">${{ booking.hourlyRate * booking.minimumHours }} {{ booking.currency }}</strong>
+      <small class="price-breakdown"></small>
+    </div>
+
+    <div class="form-row">
+      <label>Name
+        <input name="name" type="text" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label>Phone <small>(optional)</small>
+        <input name="phone" type="tel" autocomplete="tel">
+      </label>
+    </div>
+    <label>Fishing experience <small>(optional)</small>
+      <select name="experience">
+        <option value="">Choose…</option>
+        <option>First time</option>
+        <option>Some experience</option>
+        <option>Experienced</option>
+        <option>Fly angler</option>
+      </select>
+    </label>
+    <label>Anything else? <small>(optional)</small>
+      <textarea name="message" rows="4" placeholder="Target species, kids' ages, flexible dates, questions…"></textarea>
+    </label>
+
+    <button type="submit" class="btn btn-gold">Send request</button>
+    <p class="form-sent" hidden>Your email app should open with the request ready to send. If it didn't, email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call {{ site.phone }}.</p>
+  </form>
+
+  <aside class="book-aside">
+    <h2>Good to know</h2>
+    <ul>
+      <li>This is a request, not a confirmed booking. I'll reply within a day to confirm and send deposit details.</li>
+      <li>Times are local: {% for s in booking.slots %}{{ s.label }} {{ s.display }}{% if not loop.last %}, {% endif %}{% endfor %}.</li>
+      <li>${{ booking.hourlyRate }}/hr for one angler, {{ booking.minimumHours }}-hour minimum, plus ${{ booking.extraGuest }} for each extra guest.</li>
+      <li>Every guest needs a valid fishing licence for the province.</li>
+    </ul>
+    <p><a href="/availability/">See the full calendar</a> · <a href="/trips/">Trips and rates</a></p>
+    <p>Prefer to talk? Call or WhatsApp <a href="tel:{{ site.phone | telHref }}">{{ site.phone }}</a>.</p>
+  </aside>
+</div>
+
+{% include "partials/booking-data.njk" %}

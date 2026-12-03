@@ -13,10 +13,12 @@
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>
         {%- for item in nav %}
-        <li><a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        <li{% if item.location %} class="nav-loc" data-loc="{{ item.location }}"{% endif %}>
+          <a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{% if item.location %}<span class="loc-dot" aria-hidden="true"></span>{% endif %}{{ item.label }}</a>
+        </li>
         {%- endfor %}
       </ul>
-      <a class="btn btn-gold btn-sm" href="/contact/">Book a trip</a>
+      <a class="btn btn-gold btn-sm" href="/book/">Book</a>
     </nav>
   </div>
 </header>

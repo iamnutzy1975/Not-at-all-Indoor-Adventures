@@ -1,0 +1,2 @@
+{%- set lb = locations | byId(badgeLoc) -%}
+{%- if lb %}<span class="loc-badge" data-loc="{{ lb.id }}"><span class="loc-dot" aria-hidden="true"></span>{{ lb.name }}, {{ lb.regionCode }}</span>{% endif -%}

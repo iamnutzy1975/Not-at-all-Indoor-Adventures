@@ -1,0 +1,35 @@
+{
+  "seasonYear": 2027,
+  "currency": "CAD",
+  "hourlyRate": 100,
+  "minimumHours": 4,
+  "extraGuest": 100,
+  "slots": [
+    { "id": "morning", "label": "Morning", "start": "07:00", "end": "11:00", "display": "7–11 am" },
+    { "id": "afternoon", "label": "Afternoon", "start": "12:00", "end": "16:00", "display": "12–4 pm" },
+    { "id": "evening", "label": "Evening", "start": "17:00", "end": "21:00", "display": "5–9 pm" }
+  ],
+  "durations": [
+    { "id": "half", "label": "Half day", "hours": 4, "slots": 1 },
+    { "id": "full", "label": "Full day", "hours": 8, "slots": 2, "uses": ["morning", "afternoon"] }
+  ],
+  "policies": [
+    "A deposit secures your date. The balance is due on the day of your trip, by credit card or cash.",
+    "Cancel at least 14 days before your trip for a full deposit refund. Rescheduling is always welcome, subject to availability.",
+    "If I have to cancel for weather, health or equipment reasons, you choose between a new date or a full deposit refund.",
+    "Tips are never expected, but always appreciated."
+  ],
+  "included": [
+    "Rods, reels, tackle and live bait where legal",
+    "All safety gear and life jackets",
+    "Non-alcoholic drinks",
+    "Lunch on full-day trips, or an optional shore lunch",
+    "Fish cleaning for any legal catch you keep"
+  ],
+  "bring": [
+    "A valid fishing licence for the province",
+    "Hat, polarized sunglasses and non-spray sunscreen",
+    "Layers and rain gear: the big lakes can go from hot sun to cold rain fast",
+    "Snacks for half-day trips"
+  ]
+}

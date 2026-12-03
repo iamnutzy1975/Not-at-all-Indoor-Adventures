@@ -1,0 +1,20 @@
+---
+title: Photo Gallery
+eyebrow: Gallery
+heading: Catches & scenery
+lead: Photos from the boat, from every location. Tap a photo to see it full size.
+description: "Fishing photos from guided trips with Captain Gord Nuttall: Brook Trout, Lake Trout, Salmon and Pike on Lake Superior and the Nipigon River, and more."
+wide: true
+---
+<div class="loc-filter" role="group" aria-label="Filter by location" data-filter-target="#gallery-list .photo-grid">
+  <button type="button" data-filter="all" aria-pressed="true">All</button>
+  {%- for l in locations %}
+  <button type="button" data-filter="{{ l.id }}" data-loc="{{ l.id }}" aria-pressed="false"><span class="loc-dot" aria-hidden="true"></span>{{ l.name }}</button>
+  {%- endfor %}
+</div>
+
+<div id="gallery-list">
+  {%- set photoList = gallery.concat(collections.reportPhotos) %}
+  {% include "partials/photo-grid.njk" %}
+</div>
+<p class="empty-note filter-empty" hidden>No photos from this location yet. They start with the {{ schedule.year }} season.</p>

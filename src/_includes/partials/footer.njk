@@ -5,25 +5,34 @@
         {% include "partials/logo.njk" %}
         <span class="brand-text">Not At All <span>Indoor Adventures</span></span>
       </a>
-      <p>Guided fishing on the Nipigon River, Lake Nipigon and Lake Superior's North Shore. {{ site.location.town }}, {{ site.location.regionName }}.</p>
+      <p>Private guided fishing and boat tours with Captain {{ site.guide }}. One guide, one boat, three seasons a year.</p>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">Locations</h2>
+      <ul class="footer-links">
+        {%- for l in locations %}
+        <li data-loc="{{ l.id }}"><a href="/{{ l.id }}/"><span class="loc-dot" aria-hidden="true"></span>{{ l.name }}, {{ l.regionCode }}</a> <small>{{ l.season.start | seasonDate }} – {{ l.season.end | seasonDate }}</small></li>
+        {%- endfor %}
+      </ul>
     </div>
 
     <div>
       <h2 class="footer-heading">Explore</h2>
       <ul class="footer-links">
-        {%- for item in nav %}
-        <li><a href="{{ item.url }}">{{ item.label }}</a></li>
-        {%- endfor %}
-        <li><a href="/contact/">Book a trip</a></li>
+        <li><a href="/trips/">Trips &amp; rates</a></li>
+        <li><a href="/availability/">Availability</a></li>
+        <li><a href="/reports/">Fishing reports</a></li>
+        <li><a href="/gallery/">Gallery</a></li>
+        <li><a href="/about/">About Captain Gord</a></li>
       </ul>
     </div>
 
     <div>
       <h2 class="footer-heading">Get in touch</h2>
       <ul class="footer-links">
-        <li><a href="tel:{{ site.phone | telHref }}">{{ site.phone }}</a></li>
+        <li><a href="tel:{{ site.phone | telHref }}">{{ site.phone }}</a>{% if site.whatsapp %} <small>(WhatsApp too)</small>{% endif %}</li>
         <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-        <li>{{ site.hours }}</li>
       </ul>
       <ul class="social">
         {%- for s in site.social %}

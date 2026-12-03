@@ -1,7 +1,10 @@
 [
-  { "label": "Trips", "url": "/trips/" },
-  { "label": "Species", "url": "/species/" },
-  { "label": "Gear", "url": "/gear/" },
+  { "label": "Nipigon", "url": "/nipigon/", "location": "nipigon" },
+  { "label": "Edmonton", "url": "/edmonton/", "location": "edmonton" },
+  { "label": "Invermere", "url": "/invermere/", "location": "invermere" },
+  { "label": "Trips & Rates", "url": "/trips/" },
+  { "label": "Availability", "url": "/availability/" },
   { "label": "Reports", "url": "/reports/" },
-  { "label": "Travel", "url": "/travel/" }
+  { "label": "Gallery", "url": "/gallery/" },
+  { "label": "About", "url": "/about/" }
 ]

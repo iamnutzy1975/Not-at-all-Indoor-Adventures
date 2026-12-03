@@ -1,0 +1,11 @@
+{#- The season as a strip of location blocks and travel gaps, sized by days. -#}
+<div class="timeline" aria-label="{{ schedule.year }} season schedule">
+  {%- for b in schedule.blocks %}
+  <a class="timeline-block" data-loc="{{ b.id }}" href="/{{ b.id }}/" data-start="{{ b.start | isoDate }}" data-end="{{ b.end | isoDate }}" data-start-text="{{ b.season.start | seasonDate }}" data-end-text="{{ b.season.end | seasonDate }}" style="flex-grow: {{ b.days }}">
+    <strong>{{ b.name }}</strong>
+    <span>{{ b.season.start | seasonDate }} – {{ b.season.end | seasonDate }}</span>
+  </a>
+  {%- if b.gapAfter > 0 %}<span class="timeline-gap" style="flex-grow: {{ b.gapAfter * 2 }}" title="Travel days"><span>Travel</span></span>{% endif %}
+  {%- endfor %}
+</div>
+<p class="timeline-now" id="season-now" hidden></p>

@@ -26,46 +26,78 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 })();
 
-// Booking form: compose an email in the visitor's mail app.
-// No server needed; works on a static Cloudflare Pages site.
+// Location filters on the reports and gallery pages.
+// Buttons carry data-filter; items carry data-loc. ?location= preselects.
 (function () {
-  var form = document.getElementById("booking-form");
-  if (!form) return;
-
-  // Pre-select from links like /contact/?trip=river-run or ?species=Lake%20Trout
-  var params = new URLSearchParams(window.location.search);
-  ["trip", "species"].forEach(function (key) {
-    var value = params.get(key);
-    var field = form.elements[key];
-    if (!value || !field) return;
-    Array.prototype.forEach.call(field.options, function (opt) {
-      if (opt.value === value || opt.text === value) field.value = opt.value;
+  document.querySelectorAll(".loc-filter[data-filter-target]").forEach(function (bar) {
+    var target = document.querySelector(bar.dataset.filterTarget);
+    if (!target) return;
+    var empty = bar.parentNode.querySelector(".filter-empty");
+    function apply(filter) {
+      var shown = 0;
+      [].forEach.call(target.children, function (item) {
+        var show = filter === "all" || item.dataset.loc === filter;
+        item.hidden = !show;
+        if (show) shown++;
+      });
+      bar.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+      });
+      if (empty) empty.hidden = shown > 0;
+    }
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-filter]");
+      if (!b) return;
+      apply(b.dataset.filter);
+      var url = new URL(location.href);
+      if (b.dataset.filter === "all") url.searchParams.delete("location"); else url.searchParams.set("location", b.dataset.filter);
+      history.replaceState(null, "", url);
     });
+    var start = new URLSearchParams(location.search).get("location");
+    if (start && bar.querySelector('button[data-filter="' + start + '"]')) apply(start);
   });
+})();
 
-  form.addEventListener("submit", function (e) {
+// Photo lightbox
+(function () {
+  var box = document.querySelector("dialog.lightbox");
+  if (!box || typeof box.showModal !== "function") return;
+  var img = box.querySelector("img");
+  var cap = box.querySelector(".lightbox-caption");
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest("a.photo-link");
+    if (!link) return;
     e.preventDefault();
-    if (!form.reportValidity()) return;
-    var f = form.elements;
-    var tripText = f.trip.options[f.trip.selectedIndex].text;
-    var lines = [
-      "Name: " + f.name.value,
-      "Email: " + f.email.value,
-      f.phone.value ? "Phone: " + f.phone.value : null,
-      "Preferred dates: " + f.dates.value,
-      "Trip: " + tripText,
-      "Target species: " + f.species.value,
-      "Group size: " + f.group.value,
-      "Experience: " + f.experience.value,
-      "",
-      f.message.value
-    ].filter(function (l) { return l !== null; });
-    var subject = "Trip inquiry: " + tripText + " (" + f.dates.value + ")";
-    var href = "mailto:" + form.dataset.to +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(lines.join("\n"));
-    window.location.href = href;
-    var note = document.getElementById("booking-sent");
-    if (note) note.hidden = false;
+    var thumb = link.querySelector("img");
+    img.src = link.href;
+    img.alt = thumb ? thumb.alt : "";
+    cap.textContent = link.dataset.caption || "";
+    box.showModal();
   });
+  box.addEventListener("click", function (e) {
+    if (e.target === box || e.target.closest(".lightbox-close")) box.close();
+  });
+})();
+
+// "Now in X" / "Next: X from date" under the season timeline
+(function () {
+  var out = document.getElementById("season-now");
+  var blocks = document.querySelectorAll(".timeline-block[data-start]");
+  if (!out || !blocks.length) return;
+  var d = new Date();
+  var today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  var now = null, next = null;
+  blocks.forEach(function (b) {
+    if (today >= b.dataset.start && today <= b.dataset.end) now = b;
+    else if (today < b.dataset.start && !next) next = b;
+  });
+  if (now) {
+    now.classList.add("is-now");
+    out.textContent = "Now fishing: " + now.querySelector("strong").textContent + ", until " + now.dataset.endText + ".";
+  } else if (next) {
+    out.textContent = "Next up: " + next.querySelector("strong").textContent + " from " + next.dataset.startText + ".";
+  } else {
+    return;
+  }
+  out.hidden = false;
 })();

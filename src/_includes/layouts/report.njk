@@ -2,10 +2,11 @@
 layout: layouts/base.njk
 ogType: article
 ---
-<section class="page-hero">
+{%- set loc = locations | byId(location) -%}
+<section class="page-hero" data-loc="{{ loc.id }}">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/reports/">Reports</a> <span aria-hidden="true">/</span> {{ title }}</nav>
-    <p class="eyebrow"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% if waters %} · {{ waters }}{% endif %}</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/reports/">Reports</a> <span aria-hidden="true">/</span> <a href="/reports/?location={{ loc.id }}">{{ loc.name }}</a></nav>
+    <p class="eyebrow"><span class="loc-dot" aria-hidden="true"></span><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% if waters %} · {{ waters }}{% endif %}</p>
     <h1>{{ heading or title }}</h1>
     {% if conditions %}<p class="lead">{{ conditions }}</p>{% endif %}
   </div>
@@ -14,17 +15,25 @@ ogType: article
 <div class="wrap with-aside page-body">
   <article class="prose">
     {{ content | safe }}
+    {%- if photos and photos.length %}
+    <div class="report-photos">
+      {%- set photoList = photos %}
+      {% include "partials/photo-grid.njk" %}
+    </div>
+    {%- endif %}
   </article>
 
-  {% if summary %}
-  <aside class="glance">
-    <h2>Summary</h2>
-    <p>{{ summary }}</p>
-    {% if targets %}
-    <h3>Targets</h3>
-    <ul class="tag-list">{% for t in targets %}<li>{{ t }}</li>{% endfor %}</ul>
-    {% endif %}
-    <a class="btn btn-gold btn-block" href="/contact/">Book a trip</a>
+  <aside class="glance" data-loc="{{ loc.id }}">
+    <h2>The day</h2>
+    <dl>
+      <dt>Location</dt><dd>{{ loc.name }}, {{ loc.regionCode }}{% if waters %}: {{ waters }}{% endif %}</dd>
+      {% if waterTemp %}<dt>Water temp</dt><dd>{{ waterTemp }}</dd>{% endif %}
+      {% if clarity %}<dt>Water clarity</dt><dd>{{ clarity }}</dd>{% endif %}
+      {% if air %}<dt>Weather</dt><dd>{{ air }}</dd>{% endif %}
+      {% if bait %}<dt>Best bait</dt><dd>{{ bait }}</dd>{% endif %}
+      {% if catches %}<dt>Catches</dt><dd>{% for c in catches %}{{ c.count }} {{ c.species }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>{% endif %}
+      {% if targets %}<dt>Targets</dt><dd>{{ targets | join(", ") }}</dd>{% endif %}
+    </dl>
+    <a class="btn btn-gold btn-block" href="/availability/?location={{ loc.id }}">See {{ loc.name }} dates</a>
   </aside>
-  {% endif %}
 </div>

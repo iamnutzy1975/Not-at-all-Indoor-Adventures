@@ -1,133 +1,125 @@
 ---
 layout: layouts/base.njk
 bodyClass: home
-description: "Guided trophy fishing in Nipigon, Ontario with Gord Nuttall. Brook Trout, Lake Trout, Steelhead and Pike on the Nipigon River, Lake Nipigon and Lake Superior."
+description: "Private guided fishing and boat tours with Captain Gord Nuttall: Walleye and Pike near Edmonton, trophy trout on Lake Superior at Nipigon, and Largemouth Bass in Invermere, BC."
 ---
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">{{ site.location.town }}, {{ site.location.regionName }}</p>
-    <h1>Trophy fishing the <em>North Shore</em></h1>
-    <p class="lead">Guided days on the Nipigon River, Lake Nipigon and Lake Superior, the water that gave the world its record Brook Trout.</p>
+    <p class="eyebrow">One guide · One boat · Three locations</p>
+    <h1>Fish where the <em>season</em> is best</h1>
+    <p class="lead">Private charters with Captain {{ site.guide }}, following the open-water season across Canada: Edmonton in spring, Nipigon and Lake Superior in summer, and Invermere at the end of summer.</p>
     <div class="hero-actions">
-      <a class="btn btn-gold" href="/contact/">Book your trip</a>
+      <a class="btn btn-gold" href="/availability/">See availability</a>
       <a class="btn btn-ghost" href="/trips/">Trips &amp; rates</a>
     </div>
   </div>
 </section>
 
 <div class="wrap">
-  <div class="stats" role="list">
-    <div class="stat" role="listitem"><strong>14.5 lb</strong><span>World-record Brook Trout, Nipigon River, 1915</span></div>
-    <div class="stat" role="listitem"><strong>3 waters</strong><span>River, Lake Nipigon &amp; Lake Superior</span></div>
-    <div class="stat" role="listitem"><strong>20 lb+</strong><span>Lake Trout are a regular sight</span></div>
-    <div class="stat" role="listitem"><strong>Up to {{ site.boat.capacity }}</strong><span>Anglers in a {{ site.boat.name }}</span></div>
+  <div class="season-card">
+    <div class="season-card-head">
+      <h2>The {{ schedule.year }} season</h2>
+      <a class="link-arrow" href="/availability/">Open dates</a>
+    </div>
+    {% include "partials/season-timeline.njk" %}
   </div>
 </div>
 
-{# ---------- Trips ---------- #}
-<section class="section">
+<section class="section" id="locations">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Guided trips</p>
-        <h2>Pick your water</h2>
-        <p>Every trip includes premium tackle, safety gear and lunch. {{ trips.pricingNote }}</p>
+        <p class="eyebrow">Choose your water</p>
+        <h2>Three locations, one at a time</h2>
+        <p>I guide from one boat, so I'm in one place at a time. Each location has its own season, species and trips.</p>
       </div>
-      <a class="link-arrow" href="/trips/">All trip details</a>
-    </div>
-    {% include "partials/trip-cards.njk" %}
-  </div>
-</section>
-
-{# ---------- Guide ---------- #}
-<section class="section section-alt">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Your guide</p>
-      <h2>Meet {{ site.guide }}</h2>
-      <p>I didn't just find these waters; I live them. My guiding combines decades of regional knowledge with modern electronics to put you on the fish of a lifetime, whether that's vertical jigging 60 feet down or swinging streamers in the current.</p>
-      <ul class="guide-points">
-        <li><strong>The specialty</strong>Trophy Brook Trout (Coasters), big Lake Trout and aggressive Northern Pike.</li>
-        <li><strong>The territory</strong>Based in Nipigon. The Nipigon River system, Superior's North Shore and the "Big Lake", Lake Nipigon.</li>
-        <li><strong>The approach</strong>Low-impact, high-reward days. Less time running, more time with lines in the water. Trophy fish go back.</li>
-      </ul>
-    </div>
-    <figure class="pull-quote">
-      There is no such thing as bad weather in Nipigon, just bad gear and missed opportunities.
-      <footer>{{ site.guide }}, guide</footer>
-    </figure>
-  </div>
-</section>
-
-{# ---------- Species ---------- #}
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">What we target</p>
-        <h2>The giants of the North</h2>
-        <p>Three cold-water fisheries within a short run of the marina means there's a trophy in season most of the year.</p>
-      </div>
-      <a class="link-arrow" href="/species/">All species</a>
     </div>
     <div class="card-grid card-grid-3">
-      {%- for s in collections.species %}
-      {% include "partials/species-card.njk" %}
+      {%- for b in schedule.blocks %}
+      {%- set locSpecies = collections.species | whereLocation(b.id) %}
+      <a class="card loc-card" href="/{{ b.id }}/" data-loc="{{ b.id }}">
+        <p class="card-kicker"><span class="loc-dot" aria-hidden="true"></span>{{ b.region }}</p>
+        <h3>{{ b.name }}</h3>
+        <p>{{ b.tagline }}.</p>
+        <ul class="tag-list">{% for s in locSpecies %}<li>{{ s.data.name }}</li>{% endfor %}</ul>
+        <p class="card-meta">{{ b.season.start | seasonDate }} – {{ b.season.end | seasonDate }}</p>
+      </a>
       {%- endfor %}
     </div>
   </div>
 </section>
 
-{# ---------- Season calendar ---------- #}
 <section class="section section-alt">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">When to come</p>
-        <h2>Season calendar</h2>
-        <p>Peak windows by species. Check the latest <a href="/reports/">field reports</a> for what's biting right now.</p>
-      </div>
-    </div>
-    {% include "partials/season-table.njk" %}
-  </div>
-</section>
-
-{# ---------- Fortress Lake story ---------- #}
-<section class="section">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">The Nipigon legacy</p>
-      <h2>A living time capsule in the Rockies</h2>
-      <p>In the late 1920s, Brook Trout from the Nipigon River were carried more than 2,000 km west and stocked in the glacial, fishless waters of <strong>Fortress Lake, BC</strong>.</p>
-      <p>With cold, oxygen-rich water, endless freshwater shrimp and no competitors, the Nipigon strain thrived. Today Fortress Lake produces some of the largest Brook Trout on the planet, fish of 5, 8 and even 10 pounds, all carrying original Nipigon genetics.</p>
-      <p><a href="{{ site.social[1].url }}" rel="noopener">Subscribe on YouTube</a> for gear breakdowns and scouting reports.</p>
+      <p class="eyebrow">Simple pricing</p>
+      <h2>${{ booking.hourlyRate }} an hour. That's it.</h2>
+      <p>Every trip, in every location, is priced the same way:</p>
+      <ul class="price-rules">
+        <li><strong>${{ booking.hourlyRate }}/hour</strong> for the first guest</li>
+        <li><strong>{{ booking.minimumHours }}-hour minimum</strong> (one time slot)</li>
+        <li><strong>+${{ booking.extraGuest }}</strong> for each extra guest</li>
+      </ul>
+      <p>A half day for two is <strong>${{ 4 | tripPrice(booking, 2) }}</strong>. A full day for three is <strong>${{ 8 | tripPrice(booking, 3) }}</strong>.</p>
+      <a class="btn btn-green" href="/trips/">See all trips</a>
     </div>
-    <div class="video">
-      <iframe src="https://www.youtube-nocookie.com/embed/s4suO90Yas0" title="Fishing Fortress Lake: the Nipigon strain" loading="lazy"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <div class="slot-explainer">
+      <h3>Three time slots a day</h3>
+      <ul>
+        {%- for sl in booking.slots %}
+        <li><strong>{{ sl.label }}</strong><span>{{ sl.display }}</span></li>
+        {%- endfor %}
+      </ul>
+      <p>Half days take one slot. Full days take morning and afternoon.</p>
     </div>
   </div>
 </section>
 
-{# ---------- Latest report ---------- #}
-{% set latest = collections.reports | first %}
-{% if latest %}
+<section class="section">
+  <div class="wrap split">
+    <figure class="photo-feature">
+      <img src="/assets/photos/816c27cd-ed33-4586-8fea-4e406dfb5179.webp" alt="OFFline, Captain Gord's 18 ft Lund Tyee, fishing on the Nipigon River" loading="lazy">
+      <figcaption>OFFline on the Nipigon River</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">Your guide</p>
+      <h2>Captain {{ site.guide }}</h2>
+      <p>I'm not a lazy guide. With {{ site.experienceYears }} years of experience and a lifetime of exploring and mapping northern water, I work hard on every trip so you have a safe, comfortable and unforgettable day.</p>
+      <p>Every trip is aboard <strong>{{ site.boat.name }}</strong>, an {{ site.boat.model }} with a {{ site.boat.motor }}: up to {{ site.boat.anglers }} anglers, or {{ site.boat.guests }} guests for family days and cruises.</p>
+      <a class="link-arrow" href="/about/">More about me and the boat</a>
+    </div>
+  </div>
+</section>
+
 <section class="section section-alt">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Latest field report</p>
-        <h2>{{ latest.data.heading or latest.data.title }}</h2>
+        <p class="eyebrow">From the water</p>
+        <h2>Latest reports</h2>
       </div>
       <a class="link-arrow" href="/reports/">All reports</a>
     </div>
-    <a class="card" href="{{ latest.url }}">
-      <p class="card-kicker">{{ latest.date | readableDate }}{% if latest.data.waters %} · {{ latest.data.waters }}{% endif %}</p>
-      <p>{{ latest.data.summary }}</p>
-      <p class="card-meta link-arrow">Read the report</p>
-    </a>
+    <div class="card-grid card-grid-3">
+      {%- for r in collections.reports | head(3) %}
+      {% include "partials/report-card.njk" %}
+      {%- endfor %}
+    </div>
   </div>
 </section>
-{% endif %}
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Gallery</p>
+        <h2>Recent catches</h2>
+      </div>
+      <a class="link-arrow" href="/gallery/">Full gallery</a>
+    </div>
+    {%- set photoList = gallery | head(8) %}
+    {% include "partials/photo-grid.njk" %}
+  </div>
+</section>
 
 {% include "partials/cta.njk" %}

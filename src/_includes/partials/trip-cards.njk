@@ -1,21 +1,21 @@
+{#- Expects: tripList, optional cardLoc (location id to link into) -#}
 <div class="card-grid card-grid-3">
-  {%- for trip in trips.list %}
-  <article class="card trip-card{{ ' featured' if trip.featured }}" id="{{ trip.id }}">
-    {% if trip.featured %}<span class="trip-badge">Most booked</span>{% endif %}
-    <p class="card-kicker">{{ trip.water }}</p>
+  {%- for trip in tripList %}
+  <article class="card trip-card" id="{{ trip.id }}">
+    <p class="card-kicker">{{ "Boat tour" if trip.kind == "cruise" else "Fishing" }} · up to {{ trip.maxGuests }} guests</p>
     <h3>{{ trip.name }}</h3>
-    <p class="trip-price">
-      {%- if trip.price %}${{ trip.price }} <small>{{ trips.currency }} / day</small>
-      {%- else %}Custom <small>quote</small>{% endif -%}
-    </p>
-    <p>{{ trip.blurb }}</p>
+    <p>{{ trip.summary }}</p>
     <ul class="trip-facts">
-      <li><span>Duration</span><span>{{ trip.duration }}</span></li>
-      <li><span>Target</span><span>{{ trip.target }}</span></li>
+      {%- for d in trip.durations %}{% set dur = booking.durations | byId(d) %}
+      <li><span>{{ dur.label }} · {{ dur.hours }} hrs</span><span>${{ dur.hours | tripPrice(booking) }}</span></li>
+      {%- endfor %}
+      <li><span>Each extra guest</span><span>+${{ booking.extraGuest }}</span></li>
+      {%- if trip.onlySlots %}<li><span>Departs</span><span>{% for sl in trip.onlySlots %}{{ (booking.slots | byId(sl)).label }} ({{ (booking.slots | byId(sl)).display }}){% endfor %}</span></li>{% endif %}
     </ul>
-    <a class="btn {{ 'btn-gold' if trip.featured else 'btn-green' }}" href="/contact/?trip={{ trip.id }}">
-      {{ 'Request a quote' if not trip.price else 'Book this trip' }}
-    </a>
+    <p class="trip-locs">
+      {%- for l in trip.locations %}{% set badgeLoc = l %}{% include "partials/location-badge.njk" %} {% endfor -%}
+    </p>
+    <a class="btn btn-green" href="/book/?trip={{ trip.id }}{% if cardLoc %}&location={{ cardLoc }}{% endif %}">Check dates</a>
   </article>
   {%- endfor %}
 </div>

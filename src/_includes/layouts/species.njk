@@ -1,10 +1,11 @@
 ---
 layout: layouts/base.njk
 ---
-<section class="page-hero">
+{%- set loc = locations | byId(location) -%}
+<section class="page-hero" data-loc="{{ loc.id }}">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/species/">Species</a> <span aria-hidden="true">/</span> {{ name }}</nav>
-    <p class="eyebrow">{{ nickname }}</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/{{ loc.id }}/">{{ loc.name }}</a> <span aria-hidden="true">/</span> {{ name }}</nav>
+    <p class="eyebrow"><span class="loc-dot" aria-hidden="true"></span>{{ nickname }} · {{ loc.name }}, {{ loc.regionCode }}</p>
     <h1>{{ heading }}</h1>
     <p class="lead">{{ description }}</p>
   </div>
@@ -15,32 +16,28 @@ layout: layouts/base.njk
     {{ content | safe }}
   </article>
 
-  <aside class="glance" aria-labelledby="glance-title">
-    <h2 id="glance-title">At a glance</h2>
+  <aside class="glance" data-loc="{{ loc.id }}">
+    <h2>At a glance</h2>
     <dl>
       <dt>Species</dt><dd>{{ name }} <em>({{ scientific }})</em></dd>
-      <dt>Best months</dt><dd>{{ months | monthRanges }}</dd>
-      <dt>Where</dt><dd>{{ waters }}</dd>
+      <dt>Where</dt><dd>{{ loc.name }}, {{ loc.region }}</dd>
+      <dt>Season</dt><dd>{{ loc.season.start | seasonDate }} – {{ loc.season.end | seasonDate }}</dd>
+      {% if best %}<dt>Best bet</dt><dd>{{ best }}</dd>{% endif %}
       {% if trophy %}<dt>Trophy class</dt><dd>{{ trophy }}</dd>{% endif %}
-      {% if trip %}<dt>Suggested trip</dt><dd><a href="/trips/#{{ trip }}">{% for t in trips.list %}{% if t.id == trip %}{{ t.name }}{% endif %}{% endfor %}</a></dd>{% endif %}
     </dl>
-    <div class="season-strip" aria-label="Season: {{ months | monthRanges }}">
-      {%- for m in range(1, 13) %}
-      <span class="{{ 'on' if m in months }}" title="{{ m | monthName }}">{{ (m | monthName) | first }}</span>
-      {%- endfor %}
-    </div>
-    {% if aiNote %}<p class="glance-note">{{ aiNote }}</p>{% endif %}
-    <a class="btn btn-gold btn-block" href="/contact/?species={{ name | urlencode }}">{{ ctaLabel or "Book this trip" }}</a>
+    <a class="btn btn-gold btn-block" href="/availability/?location={{ loc.id }}">See {{ loc.name }} dates</a>
   </aside>
 </div>
 
 <section class="section section-alt">
   <div class="wrap">
-    <h2 class="section-title">More species</h2>
+    <h2 class="section-title">More in {{ loc.name }}</h2>
     <div class="card-grid card-grid-3">
-      {%- for s in collections.species %}{% if s.url != page.url %}
+      {%- for s in collections.species | whereLocation(location) %}{% if s.url != page.url %}
       {% include "partials/species-card.njk" %}
       {%- endif %}{% endfor %}
     </div>
   </div>
 </section>
+
+{% include "partials/cta.njk" %}

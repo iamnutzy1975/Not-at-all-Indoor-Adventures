@@ -1,34 +1,22 @@
 {
   "name": "Not At All Indoor Adventures",
-  "shortName": "Not At All Indoor",
-  "tagline": "Nipigon River & Lake Superior guiding",
-  "description": "Professional fishing guide in Nipigon, Ontario. Trophy Brook Trout, Lake Trout, Steelhead and Northern Pike on the Nipigon River, Lake Nipigon and Lake Superior's North Shore.",
+  "description": "Private guided fishing and boat tours with Captain Gord Nuttall in Nipigon, Ontario; Edmonton, Alberta; and Invermere, BC. Open water, mid-May to mid-September.",
   "url": "https://not-at-all-indoor-adventures.pages.dev",
   "ogImage": "/assets/hero-trout.webp",
   "guide": "Gord Nuttall",
   "phone": "+1 (587) 984-1625",
-  "email": "gord@not-at-all-indoor-adventures.ca",
-  "hours": "Daily, 8 am – 8 pm",
-  "openingHours": "Mo,Tu,We,Th,Fr,Sa,Su 08:00-20:00",
-  "location": {
-    "town": "Nipigon",
-    "region": "ON",
-    "regionName": "Ontario",
-    "country": "CA",
-    "lat": 49.01964654818508,
-    "lng": -88.25031540850048
-  },
-  "meetingPoint": {
-    "name": "Nipigon Marina",
-    "address": "5 Front St, Nipigon, ON P0T 2J0"
-  },
+  "whatsapp": true,
+  "email": "gord.nuttall@gmail.com",
+  "experienceYears": 14,
   "boat": {
-    "name": "20 ft Lund Pro-V",
-    "motor": "Mercury outboard",
-    "electronics": "Humminbird side imaging and Mega Live, Minn Kota Spot-Lock",
-    "capacity": 3
+    "name": "OFFline",
+    "model": "18 ft Lund Tyee (2014)",
+    "motor": "175 HP Mercury Verado",
+    "electronics": "Lowrance GPS and sonar, MotorGuide Xi5 wireless trolling motor with GPS anchor",
+    "features": "Full windshield, livewell, ice box, downriggers and outriggers",
+    "anglers": 3,
+    "guests": 5
   },
-  "airport": "Thunder Bay International (YQT), about 1 hr 15 min west",
   "social": [
     { "name": "Instagram", "url": "https://www.instagram.com/gord_not_at_all_indoors", "handle": "@gord_not_at_all_indoors" },
     { "name": "YouTube", "url": "https://www.youtube.com/@not-at-all-indoors", "handle": "@not-at-all-indoors" }

@@ -1,0 +1,11 @@
+# Old single-location URLs -> new location-first pages
+/species/brook-trout/    /nipigon/brook-trout/    301
+/species/lake-trout/     /nipigon/lake-trout/     301
+/species/walleye/        /nipigon/walleye/        301
+/species/rainbow-trout/  /nipigon/rainbow-trout/  301
+/species/pike/           /nipigon/northern-pike/  301
+/species/brown-trout/    /nipigon/                301
+/species/                /#locations              301
+/gear/                   /about/#boat             301
+/travel/                 /nipigon/#travel         301
+/contact/                /book/                   301
