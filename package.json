@@ -2,7 +2,7 @@
   "name": "not-at-all-indoor-adventures",
   "version": "2.0.0",
   "private": true,
-  "description": "Website for Not At All Indoor Adventures, a fishing guide service in Nipigon, Ontario.",
+  "description": "Website for Not At All Indoors, a fishing guide service in Edmonton, Nipigon and Invermere.",
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy"
