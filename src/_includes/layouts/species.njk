@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+---
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/species/">Species</a> <span aria-hidden="true">/</span> {{ name }}</nav>
+    <p class="eyebrow">{{ nickname }}</p>
+    <h1>{{ heading }}</h1>
+    <p class="lead">{{ description }}</p>
+  </div>
+</section>
+
+<div class="wrap with-aside page-body">
+  <article class="prose">
+    {{ content | safe }}
+  </article>
+
+  <aside class="glance" aria-labelledby="glance-title">
+    <h2 id="glance-title">At a glance</h2>
+    <dl>
+      <dt>Species</dt><dd>{{ name }} <em>({{ scientific }})</em></dd>
+      <dt>Best months</dt><dd>{{ months | monthRanges }}</dd>
+      <dt>Where</dt><dd>{{ waters }}</dd>
+      {% if trophy %}<dt>Trophy class</dt><dd>{{ trophy }}</dd>{% endif %}
+      {% if trip %}<dt>Suggested trip</dt><dd><a href="/trips/#{{ trip }}">{% for t in trips.list %}{% if t.id == trip %}{{ t.name }}{% endif %}{% endfor %}</a></dd>{% endif %}
+    </dl>
+    <div class="season-strip" aria-label="Season: {{ months | monthRanges }}">
+      {%- for m in range(1, 13) %}
+      <span class="{{ 'on' if m in months }}" title="{{ m | monthName }}">{{ (m | monthName) | first }}</span>
+      {%- endfor %}
+    </div>
+    {% if aiNote %}<p class="glance-note">{{ aiNote }}</p>{% endif %}
+    <a class="btn btn-gold btn-block" href="/contact/?species={{ name | urlencode }}">{{ ctaLabel or "Book this trip" }}</a>
+  </aside>
+</div>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <h2 class="section-title">More species</h2>
+    <div class="card-grid card-grid-3">
+      {%- for s in collections.species %}{% if s.url != page.url %}
+      {% include "partials/species-card.njk" %}
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>

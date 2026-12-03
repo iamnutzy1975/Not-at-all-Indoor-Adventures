@@ -1,0 +1,39 @@
+{
+  "included": [
+    "High-end St. Croix / Shimano tackle and lures",
+    "All safety gear and life vests",
+    "A lunch that beats any office cafeteria"
+  ],
+  "pricingNote": "Prices cover up to 2 anglers. A 3rd angler is $200.",
+  "currency": "CAD",
+  "list": [
+    {
+      "id": "river-run",
+      "name": "The River Run",
+      "duration": "8 hours",
+      "target": "Brook Trout & Steelhead",
+      "water": "Nipigon River system",
+      "price": 750,
+      "blurb": "Work the current seams and pools of the river that produced the world-record Brook Trout. Spoons, streamers or float rigs, depending on the season."
+    },
+    {
+      "id": "big-water-quest",
+      "name": "Big Water Quest",
+      "duration": "10 hours",
+      "target": "Lake Trout",
+      "water": "Lake Superior & Lake Nipigon",
+      "price": 950,
+      "blurb": "A full day on big water for Grey Ghosts: casting shoals after ice-out, vertical jigging below the thermocline in summer.",
+      "featured": true
+    },
+    {
+      "id": "expedition",
+      "name": "Multi-Day Expedition",
+      "duration": "2–3 days",
+      "target": "Guide's choice",
+      "water": "Remote North Shore water",
+      "price": null,
+      "blurb": "Wilderness camping and fishing. Built around your dates, your group and what's biting. Contact me for a quote."
+    }
+  ]
+}

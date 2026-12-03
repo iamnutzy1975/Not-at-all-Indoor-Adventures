@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+---
+<section class="page-hero">
+  <div class="wrap">
+    {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h1>{{ heading or title }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>
+
+<div class="wrap {{ 'prose' if not wide }} page-body">
+  {{ content | safe }}
+</div>
+
+{% if not hideCta %}{% include "partials/cta.njk" %}{% endif %}

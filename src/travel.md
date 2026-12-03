@@ -1,50 +1,35 @@
 ---
-layout: layout.njk
-title: Getting Here - Plan Your Nipigon Adventure
+title: Getting Here
+eyebrow: Plan your trip
+heading: Travel & accommodations
+lead: Nipigon is the gateway to the North Shore. Whether you fly in or make the legendary drive along Lake Superior, getting here is part of the adventure.
+description: "How to get to Nipigon, Ontario for a fishing trip: flying into Thunder Bay (YQT), driving from Minnesota or Michigan, and where to stay."
 ---
+## Flying in
+The closest major airport is **Thunder Bay International (YQT)**.
 
-# Travel & Accommodations
+* **Car rentals:** All major agencies (Avis, Budget, Enterprise) are at the airport.
+* **The drive:** Nipigon is a scenic **1 hour 15 minute drive** east of Thunder Bay on the Trans-Canada Highway (Hwy 11/17).
 
-Nipigon is the gateway to the North Shore. Whether you are flying in from across the country or making the legendary drive along Lake Superior, getting here is part of the adventure.
-
----
-
-## ?? Flying In
-The closest major airport is **Thunder Bay International (YQT)**. 
-* **Car Rentals:** All major agencies (Avis, Budget, Enterprise) are available at the airport.
-* **The Drive:** Nipigon is a scenic **1 hour and 15 minute drive** east of Thunder Bay on the Trans-Canada Highway (Hwy 11/17).
-
----
-
-## ?? Driving Directions
+## Driving
 
 ### From Minnesota (Duluth / Twin Cities)
-* **Route:** Take **Hwy 61 North** through Grand Marais to the Pigeon River Border Crossing.
-* **Pro Tip:** Once you cross into Canada, continue through Thunder Bay on Hwy 11/17 East. The drive from the border to Nipigon is approximately 2 hours.
+* **Route:** Take **Hwy 61 north** through Grand Marais to the Pigeon River border crossing.
+* **Tip:** Once in Canada, continue through Thunder Bay on Hwy 11/17 east. Border to Nipigon is about 2 hours.
 
-### From Michigan (Sault Ste. Marie / Eastern US)
-* **Route:** Cross the International Bridge into Canada and head West on **Hwy 17**.
-* **The Experience:** This is one of the most beautiful drives in North America, winding along the rugged North Shore of Lake Superior. It is roughly 6.5 to 7 hours of driving through Lake Superior Provincial Park and Wawa.
+### From Michigan (Sault Ste. Marie / eastern US)
+* **Route:** Cross the International Bridge into Canada and head west on **Hwy 17**.
+* **The experience:** One of the most beautiful drives in North America, winding along Lake Superior's North Shore through Lake Superior Provincial Park and Wawa. Allow 6.5 to 7 hours.
 
----
+## Where to stay
 
-## ?? Where to Stay
+### The full experience: The Lodge at Red Rock
+A high-end lodge with incredible views of the water. [Visit The Lodge at Red Rock](https://www.discoverthelodge.ca/)
 
-We recommend two distinct types of experiences depending on your preference:
+### Convenient & local: The Beaver Motel & Inn
+Right in the heart of Nipigon. Clean, reliable and close to the marina and local restaurants. [Visit The Beaver Motel & Inn](https://beavermotel.ca/)
 
-### 1. The Full Wilderness Experience: The Lodge at Red Rock
-For those looking for a high-end, all-inclusive lodge feel with incredible views of the water.
-* [**Visit The Lodge at Red Rock**](https://www.discoverthelodge.ca/)
+## Meeting for the trip
+Most trips depart from the **{{ site.meetingPoint.name }}** ({{ site.meetingPoint.address }}). Depending on the species, we may meet at a launch on Lake Nipigon or elsewhere on the North Shore. I'll confirm the exact meeting spot 48 hours before your trip, based on the latest weather and fishing reports.
 
-### 2. Convenient & Local: The Beaver Inn
-Located right in the heart of Nipigon. It is clean, reliable, and perfect for anglers who want to be close to the marina and local restaurants.
-* [**Visit The Beaver Motel & Inn**](https://beavermotel.ca/)
-
----
-
-## ??? Meeting for the Trip
-Most of our expeditions depart from the **Nipigon Marina**, but depending on the species we are targeting, we may meet at specific boat launches on Lake Nipigon or the North Shore. I will coordinate the exact meeting location with you 48 hours before your trip based on the latest weather and fishing reports.
-
-> **Traveler's Note:** If you are crossing the border, ensure you have a valid Passport or Nexus card. For the latest border wait times at Pigeon River or Sault Ste. Marie, check the CBSA website.
-
-[**Check My Availability**](/contact)
+> **Crossing the border?** Bring a valid passport or NEXUS card. For current wait times at Pigeon River or Sault Ste. Marie, check the [CBSA border wait times](https://www.cbsa-asfc.gc.ca/bwt-taf/menu-eng.html).

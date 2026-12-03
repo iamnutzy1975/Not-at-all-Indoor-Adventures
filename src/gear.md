@@ -1,40 +1,29 @@
 ---
-layout: layout.njk
-title: The Gear - Professional Equipment for the North Shore
+title: The Gear
+eyebrow: The rig & the tackle
+heading: Professional equipment for the North Shore
+lead: Out here, equipment isn't a luxury. It's safety and success. I invest in the best gear in the industry so we can fish longer, stay drier and find fish faster.
+description: "The boat, electronics and tackle behind every trip: a 20 ft Lund Pro-V with Mercury power, Humminbird side imaging and Mega Live, St. Croix rods and Shimano reels."
 ---
+## The boat: 20 ft Lund Pro-V
+The **Lund Pro-V** is the gold standard for big-water guiding, built to handle the unpredictable rollers of Lake Nipigon and the open reaches of Lake Superior.
 
-# The Rig & The Tackle
+* **Power:** A **Mercury Marine** outboard for reliable, fast runs to the best spots.
+* **Safety:** High gunnels, professional-grade life vests and a full marine radio setup.
+* **Comfort:** Plenty of deck space for casting and shock-absorbing seats for the long runs across the lake.
 
-In the rugged environment of the North Shore, your equipment isn't just about luxury—it’s about safety and success. I invest in the best gear in the industry so that we can fish longer, stay drier, and find fish faster.
+## Electronics: the "digital guide"
+We don't guess; we locate. The boat is rigged with the latest **Humminbird** electronics and a **Minn Kota** trolling motor.
 
----
+* **Side Imaging:** See structure and fish 200 feet to either side of the boat.
+* **Mega Live:** Real-time sonar that shows how fish react to our lures. Essential for deep-water Lake Trout jigging.
+* **Spot-Lock:** Holds us on a precise GPS coordinate, even in heavy current or wind.
 
-## The Boat: 20ft Lund Pro-V
-The **Lund Pro-V** is the gold standard for big-water guiding. Designed to handle the unpredictable rollers of Lake Nipigon and the expansive reaches of Lake Superior.
+## Rods, reels & tackle
+All the high-end tackle you need is provided. Bring your favourite lucky rod if you like; otherwise you'll be using:
 
-* **Power:** Powered by a **Mercury Marine** outboard for reliable, fast transit to the best spots.
-* **Safety:** Equipped with high-gunnels, professional-grade life vests, and a full marine radio setup.
-* **Comfort:** Plenty of deck space for casting and comfortable, shock-absorbing seating for those long runs across the lake.
-
----
-
-## Electronics: The "Digital Guide"
-We don't guess; we locate. My boat is rigged with the latest **Humminbird** electronics and **Minn Kota** trolling motors.
-* **Side Imaging:** Allows us to see structure and fish 200 feet to the left and right of the boat.
-* **Mega Live:** Real-time sonar that lets us watch how fish react to our lures—essential for deep-water Lake Trout jigging.
-* **Spot-Lock:** Keeps us pinned on a precise GPS coordinate even in heavy current or wind.
-
----
-
-## Rods, Reels & Tackle
-I provide all the high-end tackle you need for your trip. If you have a favorite lucky rod, bring it along, but otherwise, you'll be using:
-
-* **Rods:** A fleet of **St. Croix** rods, specifically tuned for everything from finesse Brookie jigging to heavy-duty Pike casting.
+* **Rods:** A fleet of **St. Croix** rods, tuned for everything from finesse Brookie jigging to heavy Pike casting.
 * **Reels:** High-speed **Shimano** reels spooled with premium PowerPro braid.
-* **Lures:** A curated selection of **Williams Spoons**, **Rapala** crankbaits, and custom-tied streamers that have been proven on these waters for decades.
+* **Lures:** A curated selection of **Williams** spoons, **Rapala** crankbaits and custom-tied streamers proven on these waters for decades.
 
----
-
-> **What to Bring:** Even in summer, the North Shore can be cold. I recommend high-quality rain gear, polarized sunglasses (to see those follows!), and a sturdy pair of boots.
-
-[**Book a Trip**](/contact) | [**Read Recent Reports**](/reports)
+> **What to bring:** Even in summer, the North Shore can be cold. Pack quality rain gear, polarized sunglasses (to see those follows) and a sturdy pair of boots.

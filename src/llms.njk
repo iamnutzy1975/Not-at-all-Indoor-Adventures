@@ -1,0 +1,49 @@
+---
+permalink: /llms.txt
+layout: false
+eleventyExcludeFromCollections: true
+---
+# {{ (site.name) | safe }}: Nipigon Fishing Guide
+
+> {{ (site.description) | safe }}
+
+## Business
+- Guide: {{ (site.guide) | safe }}
+- Location: {{ (site.location.town) | safe }}, {{ (site.location.regionName) | safe }}, Canada ({{ (site.location.lat) | safe }}, {{ (site.location.lng) | safe }})
+- Meeting point: {{ (site.meetingPoint.name) | safe }}, {{ (site.meetingPoint.address) | safe }}
+- Waters: Nipigon River, Lake Nipigon, Lake Superior (North Shore)
+- Hours: {{ (site.hours) | safe }}
+- Phone: {{ (site.phone) | safe }}
+- Email: {{ (site.email) | safe }}
+- Booking: {{ ("/contact/" | absoluteUrl(site.url)) | safe }}
+
+## Trips and pricing ({{ (trips.currency) | safe }})
+{%- for trip in trips.list %}
+- {{ (trip.name) | safe }}: {% if trip.price %}${{ (trip.price) | safe }}/day{% else %}custom quote{% endif %}, {{ (trip.duration) | safe }}. Target: {{ (trip.target) | safe }} on {{ (trip.water) | safe }}. {{ (trip.blurb) | safe }}
+{%- endfor %}
+- {{ (trips.pricingNote) | safe }}
+- Included: {{ (trips.included | join("; ")) | safe }}.
+
+## Target species
+{%- for s in collections.species %}
+- [{{ (s.data.name) | safe }}]({{ (s.url | absoluteUrl(site.url)) | safe }}) ({{ (s.data.scientific) | safe }}, "{{ (s.data.nickname) | safe }}"): best {{ (s.data.months | monthRanges) | safe }}. {{ (s.data.waters) | safe }}.{% if s.data.trophy %} Trophy class: {{ (s.data.trophy) | safe }}.{% endif %} {{ (s.data.description) | safe }}
+{%- endfor %}
+
+## Equipment
+- Boat: {{ (site.boat.name) | safe }} with {{ (site.boat.motor) | safe }}, fishes up to {{ (site.boat.capacity) | safe }} adults
+- Electronics: {{ (site.boat.electronics) | safe }}
+- Tackle: St. Croix rods, Shimano reels, all tackle provided
+
+## Fishing reports
+{%- for r in collections.reports %}
+- [{{ (r.data.heading or r.data.title) | safe }}]({{ (r.url | absoluteUrl(site.url)) | safe }}) ({{ (r.date | isoDate) | safe }}): {{ (r.data.summary) | safe }}
+{%- endfor %}
+
+## Travel
+- Nearest airport: {{ (site.airport) | safe }}
+- Travel guide: {{ ("/travel/" | absoluteUrl(site.url)) | safe }}
+
+## Social
+{%- for s in site.social %}
+- {{ (s.name) | safe }}: {{ (s.url) | safe }}
+{%- endfor %}

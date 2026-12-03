@@ -1,0 +1,17 @@
+---
+title: Target Species
+eyebrow: Nipigon & the North Shore
+heading: The giants of the North
+lead: The Nipigon region sits where three cold-water fisheries meet, the Nipigon River, Lake Nipigon and Lake Superior, so there's a trophy species in season through most of the year.
+description: "Trophy fish species around Nipigon, Ontario: Brook Trout, Lake Trout, Northern Pike, Walleye, Steelhead and Brown Trout. Best months and how we target them."
+wide: true
+---
+<div class="card-grid card-grid-3">
+  {%- for s in collections.species %}
+  {% include "partials/species-card.njk" %}
+  {%- endfor %}
+</div>
+
+<h2 class="section-title" style="margin-top:3.5rem">Season calendar</h2>
+{% include "partials/season-table.njk" %}
+<p class="fine-print" style="margin-top:1.5rem">Every species has its peak window. Check the <a href="/reports/">field reports</a> to see what's biting right now.</p>
