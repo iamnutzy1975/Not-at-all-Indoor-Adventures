@@ -1,0 +1,7 @@
+[
+  { "label": "Trips", "url": "/trips/" },
+  { "label": "Species", "url": "/species/" },
+  { "label": "Gear", "url": "/gear/" },
+  { "label": "Reports", "url": "/reports/" },
+  { "label": "Travel", "url": "/travel/" }
+]

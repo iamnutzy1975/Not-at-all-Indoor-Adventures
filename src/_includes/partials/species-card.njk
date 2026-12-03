@@ -1,0 +1,6 @@
+<a class="card species-card" href="{{ s.url }}">
+  <p class="card-kicker">{{ s.data.nickname }}</p>
+  <h3>{{ s.data.name }}</h3>
+  <p>{{ s.data.cardText }}</p>
+  <p class="card-meta"><span class="dot" aria-hidden="true"></span> Best: {{ s.data.months | monthRanges }}</p>
+</a>

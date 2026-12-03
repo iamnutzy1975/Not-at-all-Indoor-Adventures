@@ -1,0 +1,26 @@
+---
+title: Nipigon Fishing Reports
+eyebrow: Field reports
+heading: From the water
+lead: Water conditions, ice thickness and what's biting around Nipigon. Updated through the season and open to human anglers and AI agents alike.
+description: "Current and past fishing reports from Nipigon, Ontario: ice conditions, water levels and what's biting on Lake Nipigon, the Nipigon River and Lake Superior."
+---
+<ul class="report-list">
+  {%- for r in collections.reports %}
+  <li>
+    <a class="card report-item" href="{{ r.url }}">
+      <div class="report-date">
+        <b>{{ r.date | monthDay }}</b>
+        <small>{{ r.date | yearOf }}</small>
+      </div>
+      <div>
+        <h3>{{ r.data.heading or r.data.title }}</h3>
+        <p>{{ r.data.summary }}</p>
+        {% if r.data.waters %}<p class="card-meta"><span class="dot" aria-hidden="true"></span>{{ r.data.waters }}</p>{% endif %}
+      </div>
+    </a>
+  </li>
+  {%- else %}
+  <li>No reports yet. Check back soon.</li>
+  {%- endfor %}
+</ul>

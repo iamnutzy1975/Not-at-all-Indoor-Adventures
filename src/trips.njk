@@ -1,0 +1,38 @@
+---
+title: Trips & Rates
+eyebrow: Guided trips
+heading: Trips & rates
+lead: Full-day guided trips out of Nipigon. Every trip includes premium tackle, safety gear and lunch.
+description: "Guided fishing trip rates in Nipigon, Ontario: River Run for Brook Trout and Steelhead, Big Water Quest for Lake Trout, and custom multi-day expeditions."
+wide: true
+---
+{% include "partials/trip-cards.njk" %}
+
+<ul class="included">
+  {%- for item in trips.included %}<li>{{ item }}</li>{% endfor %}
+</ul>
+<p class="fine-print">All prices in {{ trips.currency }}. {{ trips.pricingNote }} The {{ site.boat.name }} fishes up to {{ site.boat.capacity }} adults comfortably.</p>
+
+<div class="split" style="margin-top:3.5rem; align-items:start">
+  <div class="prose">
+    <h2>How a day works</h2>
+    <ul>
+      <li><strong>Meet-up:</strong> usually the {{ site.meetingPoint.name }} ({{ site.meetingPoint.address }}). I confirm the exact launch 48 hours ahead, based on weather and fish movement.</li>
+      <li><strong>On the water:</strong> we run to where the fish are, using side imaging and live sonar to find them instead of guessing.</li>
+      <li><strong>Lunch:</strong> provided. On the right day, that's a fresh shore lunch on the rocks.</li>
+      <li><strong>Licences:</strong> every angler needs a valid Ontario fishing licence and Outdoors Card.</li>
+    </ul>
+  </div>
+  <div class="prose">
+    <h2>What to bring</h2>
+    <ul>
+      <li>Good rain gear. Even in summer, the North Shore can turn cold.</li>
+      <li>Polarized sunglasses, to see those follows.</li>
+      <li>Sturdy, warm footwear and layers.</li>
+      <li>Your favourite rod if you like. Everything else is supplied. See the <a href="/gear/">gear page</a>.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section-title" style="margin-top:3.5rem">When to come</h2>
+{% include "partials/season-table.njk" %}

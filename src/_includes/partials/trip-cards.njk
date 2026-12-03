@@ -1,0 +1,21 @@
+<div class="card-grid card-grid-3">
+  {%- for trip in trips.list %}
+  <article class="card trip-card{{ ' featured' if trip.featured }}" id="{{ trip.id }}">
+    {% if trip.featured %}<span class="trip-badge">Most booked</span>{% endif %}
+    <p class="card-kicker">{{ trip.water }}</p>
+    <h3>{{ trip.name }}</h3>
+    <p class="trip-price">
+      {%- if trip.price %}${{ trip.price }} <small>{{ trips.currency }} / day</small>
+      {%- else %}Custom <small>quote</small>{% endif -%}
+    </p>
+    <p>{{ trip.blurb }}</p>
+    <ul class="trip-facts">
+      <li><span>Duration</span><span>{{ trip.duration }}</span></li>
+      <li><span>Target</span><span>{{ trip.target }}</span></li>
+    </ul>
+    <a class="btn {{ 'btn-gold' if trip.featured else 'btn-green' }}" href="/contact/?trip={{ trip.id }}">
+      {{ 'Request a quote' if not trip.price else 'Book this trip' }}
+    </a>
+  </article>
+  {%- endfor %}
+</div>

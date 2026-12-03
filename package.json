@@ -1,23 +1,19 @@
 {
   "name": "not-at-all-indoor-adventures",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Website for Not At All Indoor Adventures, a fishing guide service in Nipigon, Ontario.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "eleventy --serve",
+    "build": "eleventy"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iamnutzy1975/Not-at-all-Indoor-Adventures.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/iamnutzy1975/Not-at-all-Indoor-Adventures/issues"
+  "engines": {
+    "node": ">=18"
   },
-  "homepage": "https://github.com/iamnutzy1975/Not-at-all-Indoor-Adventures#readme",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2"
   }

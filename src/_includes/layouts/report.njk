@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+ogType: article
+---
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/reports/">Reports</a> <span aria-hidden="true">/</span> {{ title }}</nav>
+    <p class="eyebrow"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% if waters %} · {{ waters }}{% endif %}</p>
+    <h1>{{ heading or title }}</h1>
+    {% if conditions %}<p class="lead">{{ conditions }}</p>{% endif %}
+  </div>
+</section>
+
+<div class="wrap with-aside page-body">
+  <article class="prose">
+    {{ content | safe }}
+  </article>
+
+  {% if summary %}
+  <aside class="glance">
+    <h2>Summary</h2>
+    <p>{{ summary }}</p>
+    {% if targets %}
+    <h3>Targets</h3>
+    <ul class="tag-list">{% for t in targets %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% endif %}
+    <a class="btn btn-gold btn-block" href="/contact/">Book a trip</a>
+  </aside>
+  {% endif %}
+</div>
