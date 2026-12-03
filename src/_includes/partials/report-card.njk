@@ -1,0 +1,14 @@
+{#- Expects: r (report page) -#}
+<a class="card report-card" href="{{ r.url }}" data-loc="{{ r.data.location }}">
+  {%- if r.data.photos and r.data.photos.length %}
+  <img class="report-thumb" src="/assets/photos/thumbs/{{ r.data.photos[0].file }}.webp" alt="{{ r.data.photos[0].alt }}" loading="lazy" width="640" height="400">
+  {%- endif %}
+  <div class="report-card-body">
+    <p class="card-kicker">{% set badgeLoc = r.data.location %}{% include "partials/location-badge.njk" %} · {{ r.date | readableDate }}</p>
+    <h3>{{ r.data.heading or r.data.title }}</h3>
+    <p>{{ r.data.summary }}</p>
+    {%- if r.data.catches %}
+    <p class="card-meta">{% for c in r.data.catches %}{{ c.count }} {{ c.species }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    {%- endif %}
+  </div>
+</a>

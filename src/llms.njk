@@ -3,47 +3,61 @@ permalink: /llms.txt
 layout: false
 eleventyExcludeFromCollections: true
 ---
-# {{ (site.name) | safe }}: Nipigon Fishing Guide
+# {{ site.name | safe }}
 
-> {{ (site.description) | safe }}
+> {{ site.description | safe }}
 
-## Business
-- Guide: {{ (site.guide) | safe }}
-- Location: {{ (site.location.town) | safe }}, {{ (site.location.regionName) | safe }}, Canada ({{ (site.location.lat) | safe }}, {{ (site.location.lng) | safe }})
-- Meeting point: {{ (site.meetingPoint.name) | safe }}, {{ (site.meetingPoint.address) | safe }}
-- Waters: Nipigon River, Lake Nipigon, Lake Superior (North Shore)
-- Hours: {{ (site.hours) | safe }}
-- Phone: {{ (site.phone) | safe }}
-- Email: {{ (site.email) | safe }}
-- Booking: {{ ("/contact/" | absoluteUrl(site.url)) | safe }}
+Private guided fishing charters and boat tours with Captain {{ site.guide | safe }}. One guide and one boat that follow the open-water season across Canada, in one location at a time. Open water only: no ice fishing.
 
-## Trips and pricing ({{ (trips.currency) | safe }})
-{%- for trip in trips.list %}
-- {{ (trip.name) | safe }}: {% if trip.price %}${{ (trip.price) | safe }}/day{% else %}custom quote{% endif %}, {{ (trip.duration) | safe }}. Target: {{ (trip.target) | safe }} on {{ (trip.water) | safe }}. {{ (trip.blurb) | safe }}
+## Contact and booking
+- Phone / WhatsApp: {{ site.phone | safe }}
+- Email: {{ site.email | safe }}
+- Availability (live, all locations): {{ "/availability/" | absoluteUrl(site.url) | safe }}
+- Book a trip: {{ "/book/" | absoluteUrl(site.url) | safe }}
+- Availability data (JSON): {{ "/api/availability" | absoluteUrl(site.url) | safe }}
+
+## {{ schedule.year }} season
+{%- for l in schedule.blocks %}
+- [{{ l.name | safe }}, {{ l.region | safe }}]({{ ("/" + l.id + "/") | absoluteUrl(site.url) | safe }}): {{ l.season.start | seasonDate }} to {{ l.season.end | seasonDate }}. Waters: {{ l.waters | join(", ") | safe }}. Meet at: {{ l.meetingPoint | safe }}. Nearest airport: {{ l.airport | safe }}.{% if l.note %} {{ l.note | safe }}{% endif %}
 {%- endfor %}
-- {{ (trips.pricingNote) | safe }}
-- Included: {{ (trips.included | join("; ")) | safe }}.
+- Days between locations are travel days with no trips.
 
-## Target species
-{%- for s in collections.species %}
-- [{{ (s.data.name) | safe }}]({{ (s.url | absoluteUrl(site.url)) | safe }}) ({{ (s.data.scientific) | safe }}, "{{ (s.data.nickname) | safe }}"): best {{ (s.data.months | monthRanges) | safe }}. {{ (s.data.waters) | safe }}.{% if s.data.trophy %} Trophy class: {{ (s.data.trophy) | safe }}.{% endif %} {{ (s.data.description) | safe }}
+## Time slots (local time)
+{%- for s in booking.slots %}
+- {{ s.label }}: {{ s.display | safe }}
+{%- endfor %}
+- Half day = any one slot (4 hours). Full day = morning + afternoon (8 hours).
+
+## Pricing ({{ booking.currency }})
+- ${{ booking.hourlyRate }} per hour for the first guest, {{ booking.minimumHours }}-hour minimum.
+- +${{ booking.extraGuest }} per extra guest, per trip.
+- Examples: half day for 1 = ${{ 4 | tripPrice(booking, 1) }}; half day for 2 = ${{ 4 | tripPrice(booking, 2) }}; full day for 3 = ${{ 8 | tripPrice(booking, 3) }}.
+- Included: {{ booking.included | join("; ") | safe }}.
+
+## Trips
+{%- for t in trips %}
+- {{ t.name | safe }} ({% for l in t.locations %}{{ (locations | byId(l)).name }}{% if not loop.last %}, {% endif %}{% endfor %}; up to {{ t.maxGuests }} guests): {{ t.summary | safe }}
 {%- endfor %}
 
-## Equipment
-- Boat: {{ (site.boat.name) | safe }} with {{ (site.boat.motor) | safe }}, fishes up to {{ (site.boat.capacity) | safe }} adults
-- Electronics: {{ (site.boat.electronics) | safe }}
-- Tackle: St. Croix rods, Shimano reels, all tackle provided
+## Species by location
+{%- for l in schedule.blocks %}
+### {{ l.name | safe }}
+{%- for s in collections.species | whereLocation(l.id) %}
+- [{{ s.data.name | safe }}]({{ s.url | absoluteUrl(site.url) | safe }}) ({{ s.data.scientific | safe }}): best {{ s.data.best | safe }}.{% if s.data.trophy %} Trophy class: {{ s.data.trophy | safe }}.{% endif %} {{ s.data.description | safe }}
+{%- endfor %}
+{%- endfor %}
+
+## Boat
+- {{ site.boat.name | safe }}: {{ site.boat.model | safe }} with a {{ site.boat.motor | safe }}
+- Electronics: {{ site.boat.electronics | safe }}
+- Capacity: {{ site.boat.anglers }} anglers fishing, or {{ site.boat.guests }} guests for family trips and cruises
 
 ## Fishing reports
 {%- for r in collections.reports %}
-- [{{ (r.data.heading or r.data.title) | safe }}]({{ (r.url | absoluteUrl(site.url)) | safe }}) ({{ (r.date | isoDate) | safe }}): {{ (r.data.summary) | safe }}
+- [{{ (r.data.heading or r.data.title) | safe }}]({{ r.url | absoluteUrl(site.url) | safe }}) ({{ r.date | isoDate }}, {{ (locations | byId(r.data.location)).name }}): {{ r.data.summary | safe }}
 {%- endfor %}
-
-## Travel
-- Nearest airport: {{ (site.airport) | safe }}
-- Travel guide: {{ ("/travel/" | absoluteUrl(site.url)) | safe }}
 
 ## Social
 {%- for s in site.social %}
-- {{ (s.name) | safe }}: {{ (s.url) | safe }}
+- {{ s.name | safe }}: {{ s.url | safe }}
 {%- endfor %}

@@ -1,38 +1,49 @@
 ---
 title: Trips & Rates
-eyebrow: Guided trips
-heading: Trips & rates
-lead: Full-day guided trips out of Nipigon. Every trip includes premium tackle, safety gear and lunch.
-description: "Guided fishing trip rates in Nipigon, Ontario: River Run for Brook Trout and Steelhead, Big Water Quest for Lake Trout, and custom multi-day expeditions."
+eyebrow: Trips & rates
+heading: Simple trips, simple pricing
+lead: Every trip is private, in every location, at the same rate. Pick a trip, pick a time slot, and bring whoever you like.
+description: "Guided fishing and boat tour rates: $100/hour for the first guest, 4-hour minimum, plus $100 per extra guest. Charters in Edmonton, Nipigon and Invermere."
 wide: true
 ---
+<div class="price-banner">
+  <div><strong>${{ booking.hourlyRate }}</strong><span>per hour, first guest</span></div>
+  <div><strong>{{ booking.minimumHours }} hrs</strong><span>minimum (one time slot)</span></div>
+  <div><strong>+${{ booking.extraGuest }}</strong><span>each extra guest</span></div>
+  <div><strong>{{ booking.slots.length }} slots</strong><span>{% for sl in booking.slots %}{{ sl.display }}{% if not loop.last %} · {% endif %}{% endfor %}</span></div>
+</div>
+
+{%- set tripList = trips %}{% set cardLoc = "" %}
 {% include "partials/trip-cards.njk" %}
 
-<ul class="included">
-  {%- for item in trips.included %}<li>{{ item }}</li>{% endfor %}
-</ul>
-<p class="fine-print">All prices in {{ trips.currency }}. {{ trips.pricingNote }} The {{ site.boat.name }} fishes up to {{ site.boat.capacity }} adults comfortably.</p>
+<h2 class="section-title" style="margin-top:3.5rem">Price examples</h2>
+<div class="table-wrap">
+  <table class="price-table">
+    <thead><tr><th scope="col">Guests</th>{% for d in booking.durations %}<th scope="col">{{ d.label }} ({{ d.hours }} hrs)</th>{% endfor %}</tr></thead>
+    <tbody>
+      {%- for g in range(1, 6) %}
+      <tr><th scope="row">{{ g }} guest{{ "s" if g > 1 }}{% if g > 3 %} <small>(family &amp; cruises)</small>{% endif %}</th>{% for d in booking.durations %}<td>${{ d.hours | tripPrice(booking, g) }}</td>{% endfor %}</tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="fine-print">All prices in {{ booking.currency }}. Fishing trips take up to {{ site.boat.anglers }} anglers; family trips and cruises up to {{ site.boat.guests }} guests.</p>
 
 <div class="split" style="margin-top:3.5rem; align-items:start">
   <div class="prose">
-    <h2>How a day works</h2>
-    <ul>
-      <li><strong>Meet-up:</strong> usually the {{ site.meetingPoint.name }} ({{ site.meetingPoint.address }}). I confirm the exact launch 48 hours ahead, based on weather and fish movement.</li>
-      <li><strong>On the water:</strong> we run to where the fish are, using side imaging and live sonar to find them instead of guessing.</li>
-      <li><strong>Lunch:</strong> provided. On the right day, that's a fresh shore lunch on the rocks.</li>
-      <li><strong>Licences:</strong> every angler needs a valid Ontario fishing licence and Outdoors Card.</li>
-    </ul>
+    <h2>What's included</h2>
+    <ul>{% for i in booking.included %}<li>{{ i }}</li>{% endfor %}</ul>
+    <h2>What to bring</h2>
+    <ul>{% for i in booking.bring %}<li>{{ i }}</li>{% endfor %}</ul>
   </div>
   <div class="prose">
-    <h2>What to bring</h2>
+    <h2>Booking policies</h2>
+    <ul>{% for p in booking.policies %}<li>{{ p }}</li>{% endfor %}</ul>
+    <h2>Fishing licences</h2>
     <ul>
-      <li>Good rain gear. Even in summer, the North Shore can turn cold.</li>
-      <li>Polarized sunglasses, to see those follows.</li>
-      <li>Sturdy, warm footwear and layers.</li>
-      <li>Your favourite rod if you like. Everything else is supplied. See the <a href="/gear/">gear page</a>.</li>
+      {%- for l in locations %}
+      <li><strong>{{ l.name }}:</strong> <a href="{{ l.licence.url }}" rel="noopener">{{ l.licence.name }}</a></li>
+      {%- endfor %}
     </ul>
   </div>
 </div>
-
-<h2 class="section-title" style="margin-top:3.5rem">When to come</h2>
-{% include "partials/season-table.njk" %}

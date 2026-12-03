@@ -1,6 +1,6 @@
-<a class="card species-card" href="{{ s.url }}">
+<a class="card species-card" href="{{ s.url }}" data-loc="{{ s.data.location }}">
   <p class="card-kicker">{{ s.data.nickname }}</p>
   <h3>{{ s.data.name }}</h3>
   <p>{{ s.data.cardText }}</p>
-  <p class="card-meta"><span class="dot" aria-hidden="true"></span> Best: {{ s.data.months | monthRanges }}</p>
+  {% if s.data.best %}<p class="card-meta"><span class="loc-dot" aria-hidden="true"></span>{{ s.data.best }}</p>{% endif %}
 </a>

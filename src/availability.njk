@@ -1,0 +1,58 @@
+---
+title: Availability
+eyebrow: Availability
+heading: Open dates
+lead: One boat, one location at a time. Pick a location, choose a day, then pick a time slot to send a request.
+description: "Live availability for guided fishing trips and cruises in Edmonton, Nipigon and Invermere with Captain Gord Nuttall. Three 4-hour slots a day: 7–11 am, 12–4 pm and 5–9 pm."
+wide: true
+hideCta: true
+---
+{% include "partials/season-timeline.njk" %}
+
+<section id="availability" class="availability" aria-label="Availability calendar">
+  <div class="avail-bar">
+    <div class="loc-filter" role="group" aria-label="Show location">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      {%- for l in locations %}
+      <button type="button" data-filter="{{ l.id }}" data-loc="{{ l.id }}" aria-pressed="false"><span class="loc-dot" aria-hidden="true"></span>{{ l.name }}</button>
+      {%- endfor %}
+    </div>
+    <p class="avail-status" role="status"></p>
+  </div>
+
+  <div class="avail-layout">
+    <div class="cal">
+      <div class="cal-nav">
+        <button type="button" class="cal-prev" aria-label="Previous month">‹</button>
+        <h2 class="cal-month" aria-live="polite">{{ schedule.year }} season</h2>
+        <button type="button" class="cal-next" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-grid"></div>
+      <ul class="cal-legend">
+        <li><span class="dot st-open"></span> Open</li>
+        <li><span class="dot st-unknown"></span> Ask</li>
+        <li><span class="dot st-booked"></span> Booked</li>
+        <li>Dots: morning · afternoon · evening</li>
+      </ul>
+    </div>
+    <aside class="day-panel" aria-live="polite">
+      <p class="day-panel-hint">Loading the calendar…</p>
+    </aside>
+  </div>
+
+  <noscript>
+    <p class="empty-note">The calendar needs JavaScript. Season dates are above; call or text {{ site.phone }} or email {{ site.email }} to book.</p>
+  </noscript>
+</section>
+
+<section class="slot-explainer">
+  <h2>How the time slots work</h2>
+  <ul>
+    {%- for s in booking.slots %}
+    <li><strong>{{ s.label }}</strong> {{ s.display }}</li>
+    {%- endfor %}
+  </ul>
+  <p>A half day is any one slot. A full day is the morning and afternoon slots together. Times are local to each location. Price: ${{ booking.hourlyRate }}/hr for one angler (minimum {{ booking.minimumHours }} hours), plus ${{ booking.extraGuest }} for each extra guest. <a href="/trips/">See trips and rates</a>.</p>
+</section>
+
+{% include "partials/booking-data.njk" %}

@@ -1,0 +1,18 @@
+{#- Expects: photoList: [{file, alt, caption?, location?, href?}] -#}
+<ul class="photo-grid">
+  {%- for p in photoList %}
+  <li{% if p.location %} data-loc="{{ p.location }}"{% endif %}>
+    <a class="photo-link" href="/assets/photos/{{ p.file }}.webp" data-caption="{{ p.caption or p.alt }}">
+      <img src="/assets/photos/thumbs/{{ p.file }}.webp" alt="{{ p.alt }}" loading="lazy">
+    </a>
+    {%- if p.caption or p.href %}
+    <p class="photo-caption">{{ p.caption }}{% if p.href %} <a href="{{ p.href }}">{{ p.hrefLabel or "Read the report" }}</a>{% endif %}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>
+<dialog class="lightbox" aria-label="Photo viewer">
+  <form method="dialog"><button class="lightbox-close" aria-label="Close">×</button></form>
+  <img alt="">
+  <p class="lightbox-caption"></p>
+</dialog>

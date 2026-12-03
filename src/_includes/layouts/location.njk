@@ -1,0 +1,117 @@
+---
+layout: layouts/base.njk
+---
+{%- set loc = locations | byId(location) -%}
+{%- set locSpecies = collections.species | whereLocation(location) -%}
+{%- set locReports = collections.reports | whereLocation(location) -%}
+{%- set locTrips = trips | whereIncludes("locations", location) -%}
+<section class="page-hero loc-hero" data-loc="{{ loc.id }}"{% if heroPhoto %} style="--hero-photo: url('/assets/photos/{{ heroPhoto }}.webp')"{% endif %}>
+  <div class="wrap">
+    <p class="eyebrow"><span class="loc-dot" aria-hidden="true"></span>{{ loc.name }}, {{ loc.region }}</p>
+    <h1>{{ heading or title }}</h1>
+    <p class="lead">{{ loc.tagline }}.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="/availability/?location={{ loc.id }}">See {{ loc.name }} dates</a>
+      <a class="btn btn-ghost" href="#trips">Trips &amp; rates</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <dl class="facts" data-loc="{{ loc.id }}">
+    <div><dt>{{ schedule.year }} season</dt><dd>{{ loc.season.start | seasonDate }} – {{ loc.season.end | seasonDate }}</dd></div>
+    <div><dt>Waters</dt><dd>{{ loc.waters | join(", ") }}</dd></div>
+    <div><dt>Species</dt><dd>{% for s in locSpecies %}{{ s.data.name }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+    <div><dt>Licence</dt><dd><a href="{{ loc.licence.url }}" rel="noopener">{{ loc.licence.name }}</a></dd></div>
+  </dl>
+</div>
+
+<section class="section">
+  <div class="wrap with-aside">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+    <aside class="glance">
+      <h2>Plan your trip</h2>
+      <dl>
+        <dt>Season</dt><dd>{{ loc.season.start | seasonDate }} – {{ loc.season.end | seasonDate }}, {{ schedule.year }}</dd>
+        <dt>Time slots</dt><dd>{% for sl in booking.slots %}{{ sl.label }} {{ sl.display }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>
+        <dt>Meeting point</dt><dd>{{ loc.meetingPoint }}</dd>
+        <dt>Fly into</dt><dd>{{ loc.airport }}</dd>
+        {% if loc.note %}<dt>Good to know</dt><dd>{{ loc.note }}</dd>{% endif %}
+      </dl>
+      <a class="btn btn-gold btn-block" href="/availability/?location={{ loc.id }}">Check open dates</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">What we target</p>
+        <h2>{{ loc.name }} species</h2>
+      </div>
+    </div>
+    <div class="card-grid card-grid-3">
+      {%- for s in locSpecies %}
+      {% include "partials/species-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trips">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Trips &amp; rates</p>
+        <h2>Trips in {{ loc.name }}</h2>
+        <p>${{ booking.hourlyRate }}/hour for the first guest ({{ booking.minimumHours }}-hour minimum), plus ${{ booking.extraGuest }} for each extra guest. Same simple pricing in every location.</p>
+      </div>
+      <a class="link-arrow" href="/trips/">What's included</a>
+    </div>
+    {%- set tripList = locTrips %}{% set cardLoc = loc.id %}
+    {% include "partials/trip-cards.njk" %}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Fishing reports</p>
+        <h2>Latest from {{ loc.name }}</h2>
+      </div>
+      {% if locReports.length %}<a class="link-arrow" href="/reports/?location={{ loc.id }}">All {{ loc.name }} reports</a>{% endif %}
+    </div>
+    {%- if locReports.length %}
+    <div class="card-grid card-grid-3">
+      {%- for r in locReports | head(3) %}
+      {% include "partials/report-card.njk" %}
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <p class="empty-note">The first {{ loc.name }} reports arrive with the {{ schedule.year }} season. Follow along on <a href="{{ site.social[0].url }}" rel="noopener">Instagram</a> in the meantime.</p>
+    {%- endif %}
+  </div>
+</section>
+
+{%- set locPhotos = gallery | whereEq("location", location) %}
+{%- if locPhotos.length %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Gallery</p>
+        <h2>{{ loc.name }} photos</h2>
+      </div>
+      <a class="link-arrow" href="/gallery/?location={{ loc.id }}">Full gallery</a>
+    </div>
+    {%- set photoList = locPhotos | head(8) %}
+    {% include "partials/photo-grid.njk" %}
+  </div>
+</section>
+{%- endif %}
+
+{% include "partials/cta.njk" %}

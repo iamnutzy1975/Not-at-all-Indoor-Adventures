@@ -1,26 +1,21 @@
 ---
-title: Nipigon Fishing Reports
+title: Fishing Reports
 eyebrow: Field reports
 heading: From the water
-lead: Water conditions, ice thickness and what's biting around Nipigon. Updated through the season and open to human anglers and AI agents alike.
-description: "Current and past fishing reports from Nipigon, Ontario: ice conditions, water levels and what's biting on Lake Nipigon, the Nipigon River and Lake Superior."
+lead: Real days on the water, written the evening after. Filter by location to see what's happening where you're headed.
+description: "Fishing reports from Captain Gord Nuttall in Nipigon, Ontario; Edmonton, Alberta; and Invermere, BC: conditions, water temperatures, baits and catches."
+wide: true
 ---
-<ul class="report-list">
-  {%- for r in collections.reports %}
-  <li>
-    <a class="card report-item" href="{{ r.url }}">
-      <div class="report-date">
-        <b>{{ r.date | monthDay }}</b>
-        <small>{{ r.date | yearOf }}</small>
-      </div>
-      <div>
-        <h3>{{ r.data.heading or r.data.title }}</h3>
-        <p>{{ r.data.summary }}</p>
-        {% if r.data.waters %}<p class="card-meta"><span class="dot" aria-hidden="true"></span>{{ r.data.waters }}</p>{% endif %}
-      </div>
-    </a>
-  </li>
-  {%- else %}
-  <li>No reports yet. Check back soon.</li>
+<div class="loc-filter" role="group" aria-label="Filter by location" data-filter-target="#report-list">
+  <button type="button" data-filter="all" aria-pressed="true">All</button>
+  {%- for l in locations %}
+  <button type="button" data-filter="{{ l.id }}" data-loc="{{ l.id }}" aria-pressed="false"><span class="loc-dot" aria-hidden="true"></span>{{ l.name }}</button>
   {%- endfor %}
-</ul>
+</div>
+
+<div class="card-grid card-grid-3" id="report-list">
+  {%- for r in collections.reports %}
+  {% include "partials/report-card.njk" %}
+  {%- endfor %}
+</div>
+<p class="empty-note filter-empty" hidden>No reports from this location yet. They start with the {{ schedule.year }} season.</p>
