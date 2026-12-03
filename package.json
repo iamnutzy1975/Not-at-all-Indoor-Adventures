@@ -1,5 +1,5 @@
 {
-  "name": "not-at-all-indoor-adventures",
+  "name": "not-at-all-indoors",
   "version": "2.0.0",
   "private": true,
   "description": "Website for Not At All Indoors, a fishing guide service in Edmonton, Nipigon and Invermere.",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iamnutzy1975/Not-at-all-Indoor-Adventures.git"
+    "url": "git+https://github.com/iamnutzy1975/Not-at-all-Indoors.git"
   },
   "engines": {
     "node": ">=18"
