@@ -114,7 +114,9 @@ p { margin: 0 0 1em; }
 .logo { flex: none; }
 .logo { width: 44px; height: 44px; }
 .brand-text { display: inline-grid; gap: 0.2rem; font-family: var(--font-head); text-transform: uppercase; line-height: 1; }
-.brand-line { display: block; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.08em; word-spacing: 0.45em; color: #fff; white-space: nowrap; }
+.brand-line { display: block; font-weight: 700; font-size: 1.05rem; color: #fff; white-space: nowrap; }
+.brand-top { display: flex; justify-content: center; gap: 0.5em; letter-spacing: 0.16em; }
+.brand-top > span:last-child { margin-right: -0.16em; }
 .brand-spread { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.95rem; letter-spacing: 0; word-spacing: 0; color: var(--gold); }
 
 .site-nav { display: flex; align-items: center; gap: 1.5rem; }
